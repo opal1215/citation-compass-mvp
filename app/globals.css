@@ -2,11 +2,61 @@
 @tailwind components;
 @tailwind utilities;
 
-:root { color-scheme: light; }
-body { @apply bg-white text-neutral-900; }
+/* ===== Brand Tokens (CSS Variables) ===== */
+:root {
+  --brand-primary: #2E402A;   /* Moss Green */
+  --brand-accent:  #4B9EBF;   /* Sky Blue */
+  --bg:            #FAF9F4;   /* Warm Beige */
+  --card-bg:       #FFFFFF;   /* Pure White */
+  --text:          #3D3D3D;   /* Dark Gray */
+  --text-sub:      #858585;   /* Medium Gray */
+  --border:        #E5E4E0;   /* Light Gray */
+}
+
+/* ===== Global ===== */
+html { color-scheme: light; }
+body { background-color: var(--bg); color: var(--text); }
 .container { @apply max-w-5xl mx-auto px-4; }
-.card { @apply rounded-2xl shadow-sm border border-neutral-200 p-6 bg-white; }
-.btn { @apply inline-flex items-center justify-center rounded-xl px-4 py-2 font-medium border border-neutral-300 hover:shadow-sm; }
-.badge { @apply inline-flex items-center rounded-full border border-neutral-300 px-2.5 py-1 text-sm; }
-.link { @apply text-blue-600 hover:underline; }
-footer a { @apply text-neutral-600 hover:text-neutral-900; }
+
+/* Headings & Links */
+h1, h2, h3, h4, h5, h6 { color: var(--brand-primary); }
+a { color: var(--brand-primary); text-decoration: none; }
+a:hover { opacity: .8; }
+hr { border-color: var(--border); }
+
+/* Top nav */
+header nav a { color: var(--text-sub); }
+header nav a:hover { color: var(--brand-primary); }
+
+/* Cards */
+.card, .section, .box {
+  background-color: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: 0 4px 24px rgba(0,0,0,.05);
+  padding: 1.5rem;
+}
+
+/* Buttons */
+.btn {
+  @apply inline-flex items-center justify-center font-medium;
+  line-height: 1;
+  height: 40px;
+  padding: 0 18px;
+  border-radius: 50px;
+  transition: filter .15s ease;
+}
+.btn--primary { background-color: var(--brand-primary); color: #fff; border: none; }
+.btn--primary:hover { filter: brightness(.95); }
+.btn--secondary { background: transparent; color: var(--brand-primary); border: 2px solid var(--brand-primary); }
+.btn--secondary:hover { filter: brightness(.95); }
+.btn--accent { background-color: var(--brand-accent); color: #fff; border: none; }
+.btn--accent:hover { filter: brightness(.95); }
+
+/* FAQ */
+.faq-question { color: var(--brand-primary); font-weight: 600; }
+.faq-answer { color: var(--text-sub); }
+
+/* Footer */
+footer a { color: var(--text-sub); }
+footer a:hover { color: var(--brand-primary); }

@@ -5,36 +5,15 @@ export const organizationLd = {
   url: 'https://www.citationcompass.com',
   logo: 'https://www.citationcompass.com/favicon.ico'
 }
-
 export const websiteLd = {
   '@context': 'https://schema.org',
   '@type': 'WebSite',
   name: 'Citation Compass',
-  url: 'https://www.citationcompass.com',
-  potentialAction: {
-    '@type': 'SearchAction',
-    target: 'https://www.citationcompass.com/?q={search_term_string}',
-    'query-input': 'required name=search_term_string'
-  }
+  url: 'https://www.citationcompass.com'
 }
-
-export function howToLd(props: {name: string, steps: string[]}) {
-  return {
-    '@context': 'https://schema.org',
-    '@type': 'HowTo',
-    name: props.name,
-    step: props.steps.map(s => ({ '@type': 'HowToStep', text: s }))
-  }
+export function howToLd(name: string, steps: string[]) {
+  return { '@context': 'https://schema.org', '@type': 'HowTo', name, step: steps.map(t => ({ '@type': 'HowToStep', text: t })) }
 }
-
-export function softwareAppLd(props: { name: string, description: string, url: string }) {
-  return {
-    '@context': 'https://schema.org',
-    '@type': 'SoftwareApplication',
-    name: props.name,
-    description: props.description,
-    applicationCategory: 'BusinessApplication',
-    operatingSystem: 'Web',
-    url: props.url
-  }
+export function softwareAppLd(name: string, description: string, url: string) {
+  return { '@context': 'https://schema.org', '@type': 'SoftwareApplication', name, description, applicationCategory: 'EducationApplication', operatingSystem: 'Web', url }
 }
