@@ -1,33 +1,30 @@
 import AnswerCard from '@/components/AnswerCard'
 import FAQSection from '@/components/FAQSection'
 import Breadcrumbs from '@/components/Breadcrumbs'
-import JsonLd from '@/components/JsonLd'
-import { howToLd } from '@/lib/jsonld'
 
 export const metadata = {
-  title: "APA YouTube (channel as author)"
+  title: 'APA YouTube (channel as author)',
+  description: 'Cite a YouTube channel as a whole in APA style.'
 }
 
 export default function Page() {
-  const howto = howToLd({
-    name: "APA YouTube (channel as author)",
-    steps: [
-      "Start from the main APA YouTube pattern.",
-      "Apply the specific variation described on this page.",
-      "Copy the final citation."
-    ]
-  })
+  const faqs = [
+    { q: 'When to cite a channel?', a: 'When discussing the channel as a whole rather than a specific video.' },
+    { q: 'Channel equals real name?', a: 'Use the name exactly as it appears on YouTube. For organizations, use the full organization name.' }
+  ]
   return (
     <div>
       <Breadcrumbs />
       <h1 className="text-2xl font-bold mb-4">APA YouTube (channel as author)</h1>
-      <AnswerCard title="Quick answer" tldr="If the channel is the author, list the channel as author and optionally repeat it in brackets before [Video]." />
+      <AnswerCard
+        title="Quick answer"
+        tldr="List the channel as author and use (n.d.) because channels are continuously updated. Add “In YouTube channel,” YouTube, and the channel URL."
+      />
       <div className="card mt-4">
         <div className="font-medium">Back to generator</div>
         <a className="link" href="/apa/youtube">APA YouTube Citation</a>
       </div>
-      <FAQSection items=[{"q": "Do I repeat the channel in brackets?", "a": "If the author and channel are the same, brackets are optional depending on style preference."}] />
-      <JsonLd data={howto} />
+      <FAQSection items={faqs} />
     </div>
   )
 }
